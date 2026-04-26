@@ -1,0 +1,22 @@
+stages:
+  prepare:
+    cmd: python src/prepare.py
+    deps:
+    - data/raw/iris.csv
+    - src/prepare.py
+    params:
+    - split.random_state
+    - split.test_size
+    outs:
+    - data/processed
+  train:
+    cmd: python src/train.py
+    deps:
+    - data/processed/test.csv
+    - data/processed/train.csv
+    - src/train.py
+    params:
+    - train.max_iter
+    - train.model_type
+    outs:
+    - models/model.pkl

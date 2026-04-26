@@ -1,0 +1,13 @@
+# Зависимости
+pandas
+numpy
+scikit-learn
+mlflow
+dvc
+pyyaml
+joblib
+feast[postgres]
+psycopg
+psycopg_pool
+marimo
+

@@ -1,0 +1,47 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python src/prepare.py
+    deps:
+    - path: data/raw/iris.csv
+      hash: md5
+      md5: 4d301abed5efe50eccda350cde38e0eb
+      size: 2777
+    - path: src/prepare.py
+      hash: md5
+      md5: d40d1112af303620181161586206ff64
+      size: 1000
+    params:
+      params.yaml:
+        split.random_state: 42
+        split.test_size: 0.2
+    outs:
+    - path: data/processed
+      hash: md5
+      md5: c518ff0cc5c51ff7fcbb7bdc34270fb1.dir
+      size: 2854
+      nfiles: 2
+  train:
+    cmd: python src/train.py
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 12633f6b7b7282fb932761e33b24d21d
+      size: 617
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 47fd89ce6c52daa555a94670836c67a2
+      size: 2237
+    - path: src/train.py
+      hash: md5
+      md5: c0ad43cb5871b1c6776ddbe0b59a8c10
+      size: 1727
+    params:
+      params.yaml:
+        train.max_iter: 200
+        train.model_type: logistic_regression
+    outs:
+    - path: models/model.pkl
+      hash: md5
+      md5: 27ba294a698c67789b9d57c35b4bf689
+      size: 1311

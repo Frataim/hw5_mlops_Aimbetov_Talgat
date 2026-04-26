@@ -1,0 +1,11 @@
+.venv/
+.idea/
+.DS_Store
+mlruns/
+mlflow.db
+__pycache__/
+*.pyc
+notebooks/__marimo__/
+*.ipynb
+.dvc/cache/
+.dvc/tmp/
